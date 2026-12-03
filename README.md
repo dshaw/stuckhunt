@@ -8,18 +8,18 @@ An N-up [Rex](https://www.superlogical.com/rex) session viewer & Duck Hunt clean
 
 <br />
 
-<img src="assets/sizzle.gif" alt="Stuck Hunt live N-up session cleanup sizzle reel" width="820" />
+<img src="assets/sizzle.gif" alt="Stuck Hunt live N-up session cleanup sizzle reel" width="856" />
 
 </div>
 
 <p align="center">
-  <img src="assets/grass-divider.png" alt="NES marsh grass divider" width="820" />
+  <img src="assets/grass-divider.png" alt="NES marsh grass divider" width="856" />
 </p>
 
 ## Meet the Flock
 
 <p align="center">
-  <img src="assets/cast-strip.png" alt="Stuck Hunt pixel-art ducks and hound dog sprites" width="820" />
+  <img src="assets/cast-strip.png" alt="Stuck Hunt pixel-art ducks and hound dog sprites" width="856" />
 </p>
 
 - **N-up live terminal grid** (`1×1`, `2×2`, `3×3`, `4×4`) with live `rex capture` previews, session age (decoded from UUIDv7 IDs), foreground process, and `cwd`.
@@ -125,10 +125,11 @@ dofile("/opt/homebrew/opt/stuckhunt/share/stuckhunt/stuckhunt.lua").register {
 | `m` | Mute / unmute 8-bit SFX |
 | `R` | Refresh sessions from Rex |
 | `?` | Help overlay |
+| `c` | Credits |
 | `q` / `Esc` | Quit (`Esc` disarms active warning or unzooms from `[1×1]` first) |
 
 <p align="center">
-  <img src="assets/grass-divider.png" alt="NES marsh grass footer" width="820" />
+  <img src="assets/grass-divider.png" alt="NES marsh grass footer" width="856" />
 </p>
 
 <div align="center">
