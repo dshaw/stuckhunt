@@ -4,17 +4,11 @@
 
 ### Rex session cleanup game
 
-An N-up [Rex](https://www.superlogical.com/rex) session viewer & Duck Hunt cleanup game that runs **right inside Rex** — zero external runtime dependencies.
-
-<br />
-
 <img src="assets/sizzle.gif" alt="Stuck Hunt live N-up session cleanup sizzle reel" width="856" />
 
-</div>
+An N-up [Rex](https://www.superlogical.com/rex) session viewer & Duck Hunt cleanup game that runs **right inside Rex** — zero external runtime dependencies.
 
-<p align="center">
-  <img src="assets/grass-divider.png" alt="NES marsh grass divider" width="856" />
-</p>
+</div>
 
 ## Meet the Flock
 
