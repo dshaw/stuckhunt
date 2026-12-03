@@ -187,6 +187,84 @@ describe("canvas & sprites", () => {
     // @ts-expect-error inspecting private dog animation state
     expect(tui.dog?.mode).toBe("laugh");
   });
+
+  test("auto-renames current session to 'stuckhunt' only when auto-named and single-pane", async () => {
+    const renamed: Array<[string, string]> = [];
+    const makeMockBackend = () => ({
+      isDemo: false,
+      async whoami() {
+        return {};
+      },
+      async listSessions() {
+        return [];
+      },
+      async hydrateSession(s: any) {
+        return s;
+      },
+      async killSession() {
+        return { ok: true };
+      },
+      async renameSession(id: string, label: string) {
+        renamed.push([id, label]);
+        return { ok: true };
+      },
+      async selectSessionInApp() {
+        return { ok: true, message: "ok" };
+      },
+    });
+
+    const base = (await new DemoRexBackend().listSessions())[0]!;
+
+    // 1. Auto-named + single-pane + live fire -> SHOULD rename
+    const tuiLive = new StuckHuntTui({
+      backend: makeMockBackend(),
+      dryRun: false,
+      muted: true,
+      initialGrid: 3,
+    });
+    const autoSingle = {
+      ...base,
+      sessionId: "session:cur-1",
+      label: "shy-fjord",
+      isCurrent: true,
+      isAutoNamed: true,
+      blockCount: 1,
+    };
+    // @ts-expect-error accessing private state for test
+    tuiLive.sessions = [autoSingle];
+    // @ts-expect-error invoking private helper for test
+    await tuiLive.maybeAutoRenameCurrent(autoSingle);
+    expect(renamed).toEqual([["session:cur-1", "stuckhunt"]]);
+    expect(autoSingle.label).toBe("stuckhunt");
+
+    // 2. Multi-pane auto-named session -> should NOT rename
+    const tuiMulti = new StuckHuntTui({
+      backend: makeMockBackend(),
+      dryRun: false,
+      muted: true,
+      initialGrid: 3,
+    });
+    const autoMulti = { ...autoSingle, sessionId: "session:cur-2", label: "arid-mesa", isAutoNamed: true, blockCount: 2 };
+    // @ts-expect-error accessing private state for test
+    tuiMulti.sessions = [autoMulti];
+    // @ts-expect-error invoking private helper for test
+    await tuiMulti.maybeAutoRenameCurrent(autoMulti);
+    expect(renamed.length).toBe(1);
+
+    // 3. Dry-run mode -> should NOT rename
+    const tuiDry = new StuckHuntTui({
+      backend: makeMockBackend(),
+      dryRun: true,
+      muted: true,
+      initialGrid: 3,
+    });
+    const drySingle = { ...autoSingle, sessionId: "session:cur-3", label: "crisp-bay", isAutoNamed: true, blockCount: 1 };
+    // @ts-expect-error accessing private state for test
+    tuiDry.sessions = [drySingle];
+    // @ts-expect-error invoking private helper for test
+    await tuiDry.maybeAutoRenameCurrent(drySingle);
+    expect(renamed.length).toBe(1);
+  });
 });
 
 describe("sound synthesizer", () => {

@@ -154,6 +154,7 @@ export class StuckHuntTui {
 
   // Background hydration queue
   private hydratingCount = 0;
+  private autoRenameChecked = false;
   private destroyed = false;
   private dirty = true;
 
@@ -303,9 +304,13 @@ export class StuckHuntTui {
     const MAX_CONCURRENCY = 4;
     if (this.hydratingCount >= MAX_CONCURRENCY) return;
 
-    // Prioritize visible page first, then remaining sessions
+    // Prioritize visible page first (plus current auto-named session for quick auto-rename), then remaining sessions
     const visible = this.getPageSessions();
+    const currentAuto = !this.autoRenameChecked
+      ? this.sessions.filter((s) => s.isCurrent && s.isAutoNamed && !s.hydrated && !s.hydrating && !s.killed)
+      : [];
     const candidates = [
+      ...currentAuto,
       ...visible.filter((s) => !s.hydrated && !s.hydrating && !s.killed),
       ...this.sessions.filter((s) => !s.hydrated && !s.hydrating && !s.killed),
     ];
@@ -324,13 +329,17 @@ export class StuckHuntTui {
           const idx = this.sessions.findIndex((x) => x.sessionId === s.sessionId);
           if (idx !== -1 && !this.sessions[idx]!.killed) {
             const prev = this.sessions[idx]!;
-            this.sessions[idx] = {
+            const merged: SessionInfo = {
               ...hydrated,
               shielded: prev.shielded,
               confirmArmed: prev.confirmArmed,
               dying: prev.dying,
               killed: prev.killed,
             };
+            this.sessions[idx] = merged;
+            if (merged.isCurrent) {
+              void this.maybeAutoRenameCurrent(merged);
+            }
           }
           this.dirty = true;
         })
@@ -344,6 +353,23 @@ export class StuckHuntTui {
             this.pumpHydration();
           }
         });
+    }
+  }
+
+  private async maybeAutoRenameCurrent(session: SessionInfo): Promise<void> {
+    if (this.autoRenameChecked || this.dryRun || this.backend.isDemo) return;
+    this.autoRenameChecked = true;
+    if (!session.isCurrent || !session.isAutoNamed || session.blockCount > 1) return;
+    const alreadyTaken = this.sessions.some(
+      (s) => !s.killed && s.sessionId !== session.sessionId && s.label === "stuckhunt",
+    );
+    if (alreadyTaken) return;
+
+    const res = await this.backend.renameSession(session.sessionId, "stuckhunt");
+    if (res.ok) {
+      session.label = "stuckhunt";
+      session.isAutoNamed = false;
+      this.dirty = true;
     }
   }
 

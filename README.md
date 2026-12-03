@@ -1,28 +1,42 @@
+<div align="center">
+
 # 🦆 Stuck Hunt
 
-An N-up [Rex](https://www.superlogical.com/rex) session viewer & Duck Hunt cleanup game that runs **right inside Rex** (in a terminal pane or floating overlay). Zero external runtime dependencies.
+### Rex session cleanup game
 
-## Features
+An N-up [Rex](https://www.superlogical.com/rex) session viewer & Duck Hunt cleanup game that runs **right inside Rex** — zero external runtime dependencies.
+
+<br />
+
+<img src="assets/sizzle.gif" alt="Stuck Hunt live N-up session cleanup sizzle reel" width="820" />
+
+</div>
+
+<p align="center">
+  <img src="assets/grass-divider.png" alt="NES marsh grass divider" width="820" />
+</p>
+
+## Meet the Flock
+
+<p align="center">
+  <img src="assets/cast-strip.png" alt="Stuck Hunt pixel-art ducks and hound dog sprites" width="820" />
+</p>
 
 - **N-up live terminal grid** (`1×1`, `2×2`, `3×3`, `4×4`) with live `rex capture` previews, session age (decoded from UUIDv7 IDs), foreground process, and `cwd`.
-- **Full-bleed `[1×1]` Zoom (`k`)**: expand any session full-screen with scrollback (`↑`/`↓`) and `←`/`→` session flipping, then toggle straight back to your N-up grid.
-- **Stale / stuck detection**: flags exited processes, auto-generated names (e.g. `arid-mesa`), blank prompts, and idle shells.
-- **Classic NES Duck Hunt animations & 8-bit SFX**:
-  - 24-bit Unicode half-block pixel-art ducks (Mallard, Red, Blue) & Hound Dog
-  - CRT Zapper white-flash on shot, feather burst, spiral plunge, and triumphant dog rising behind the grass holding your bagged session
-  - Occasional laughing hound popping up behind the grass when you idle, miss, shoot a shielded session, or back off an active process
+- **Full-bleed `[1×1]` Zoom (`k`)**: expand any session full-screen with scrollback (`↑`/`↓`) and `←`/`→` session flipping, then toggle right back to your N-up grid.
+- **Stale / stuck heuristics**: flags exited processes, auto-generated Rex names (e.g. `arid-mesa`), blank prompts, and idle shells.
+- **Classic NES Duck Hunt juice & 8-bit SFX**:
+  - 24-bit Unicode half-block pixel art rendered directly inside Rex
+  - CRT Zapper white-flash, shocked duck + feather burst, spiral plunge, and the triumphant hound rising behind the grass with your bagged session
+  - Occasional laughing hound popping up behind the grass (empty paws!) when you idle, miss, shoot a shielded session, or back off an active process
   - Synthesized 8-bit WAV SFX on macOS (`afplay`, mute anytime with `m`)
 - **Safety first**:
   - **Live Fire** with one-key **Dry-Run** practice toggle (`d` or `--dry-run`)
-  - Current Rex session (`REX_SESSION`) is auto-shielded
+  - Current Rex session (`REX_SESSION`) is auto-shielded (and if launched in a fresh auto-named single-pane session, automatically renames itself to `stuckhunt`)
   - Active foreground processes (`nvim`, `claude`, etc.) require a double-tap shot to confirm
-  - Shield/lock any session (`s` or right-click)
-- **Triage keepers without leaving Rex**: Jump to session in Rex.app (`j`), inline rename (`r`), or `[1×1]` zoom (`k`).
+  - Shield/lock any keeper (`s` or right-click)
 
-## Requirements
-
-- [Rex](https://www.superlogical.com/rex) (`rex` CLI on `PATH`)
-- [Bun](https://bun.sh) `>= 1.0` (only needed to run from source or compile the standalone binary)
+---
 
 ## Install & Quick Start
 
@@ -41,7 +55,7 @@ stuckhunt
 stuckhunt --demo
 ```
 
-### From Source (requires [Bun](https://bun.sh))
+### From Source (requires [Bun](https://bun.sh) >= 1.0)
 
 ```bash
 git clone https://github.com/dshaw/stuckhunt.git
@@ -55,11 +69,11 @@ bun link                     # optional: install `stuckhunt` onto PATH
 
 ## Launch Inside Rex (Floating Overlay)
 
-Add to `~/.config/rex/init.lua`:
+Add one line to `~/.config/rex/init.lua`:
 
 ```lua
 -- If installed via Homebrew (Apple Silicon: /opt/homebrew, Intel: /usr/local)
-dofile("/opt/homebrew/share/stuckhunt/stuckhunt.lua").register()
+dofile("/opt/homebrew/opt/stuckhunt/share/stuckhunt/stuckhunt.lua").register()
 
 -- Or if running from a local git clone:
 -- dofile(os.getenv("HOME") .. "/path/to/stuckhunt/rex/stuckhunt.lua").register()
@@ -71,12 +85,12 @@ Then validate and reload Rex:
 rex config check && rex config reload
 ```
 
-Press **Shift+Cmd+D** (or search **Stuck Hunt** in Rex's Command Palette) to pop Stuck Hunt open as a floating layer over your active Rex window. Press `q` to close it and return right where you were.
+Press **Shift+Cmd+D** (or search **Stuck Hunt** in Rex's Command Palette) to pop Stuck Hunt open as a floating layer right over your active Rex window. Press `q` to close it and drop straight back into your work.
 
-You can pass options to `.register { ... }`:
+Custom options:
 
 ```lua
-dofile(os.getenv("HOME") .. "/path/to/stuckhunt/rex/stuckhunt.lua").register {
+dofile("/opt/homebrew/opt/stuckhunt/share/stuckhunt/stuckhunt.lua").register {
   key = "shift+cmd+d", -- false to disable keybinding (stays in Command Palette)
   dry_run = false,
   grid = 3,            -- 1, 2, 3, or 4
@@ -84,25 +98,41 @@ dofile(os.getenv("HOME") .. "/path/to/stuckhunt/rex/stuckhunt.lua").register {
 }
 ```
 
+## CLI Options
+
+| Flag | Description |
+| --- | --- |
+| `--dry-run`, `-d` | Start in safe practice mode (no sessions are killed or auto-renamed) |
+| `--demo` | Run with synthetic sample sessions (does not connect to Rex) |
+| `--grid <1\|2\|3\|4>` | Initial N-up grid density (default: `3` → `3×3`) |
+| `--mute`, `-m` | Start with 8-bit sound effects muted |
+| `--help`, `-h` | Show CLI usage help |
+
 ## Controls
 
 | Input | Action |
 | --- | --- |
 | `Space` / `Enter` / Left-Click | Shoot selected session |
-| `↑ ↓ ← →` / Mouse hover | Aim crosshair (or prev/next & scroll in `[1×1]`) |
+| `↑ ↓ ← →` / Mouse hover | Aim crosshair (in `[1×1]`: `←`/`→` prev/next session, `↑`/`↓` scroll) |
 | `j` / Middle-Click | Jump to session in Rex.app |
-| `k` | Toggle `[1×1]` Zoom view (`←`/`→` prev/next, `↑`/`↓` scroll) |
+| `k` | Toggle `[1×1]` Zoom view |
 | `r` | Rename session inline |
-| `s` / Right-Click | Toggle Shield |
-| `g` | Cycle grid density (`1×1` / `2×2` / `3×3` / `4×4`) |
+| `s` / Right-Click | Toggle Shield (protects session) |
+| `g` | Cycle grid density (`1×1` → `2×2` → `3×3` → `4×4`) |
 | `f` / `Tab` / `1`–`5` | Filter (`All` / `Stale` / `Auto` / `Idle` / `Active`) |
-| `[` / `]` / `PgUp` / `PgDn` / Scroll | Switch pages (or scroll in `[1×1]`) |
+| `[` / `]` / `PgUp` / `PgDn` / Scroll | Switch pages (or scroll capture in `[1×1]`) |
 | `d` | Toggle Dry-Run vs Live Fire |
 | `m` | Mute / unmute 8-bit SFX |
 | `R` | Refresh sessions from Rex |
 | `?` | Help overlay |
-| `q` / `Esc` | Quit (`Esc` unzooms from `[1×1]` first) |
+| `q` / `Esc` | Quit (`Esc` disarms active warning or unzooms from `[1×1]` first) |
 
-## License
+<p align="center">
+  <img src="assets/grass-divider.png" alt="NES marsh grass footer" width="820" />
+</p>
 
-MIT © Dan Shaw ([@dshaw](https://x.com/dshaw))
+<div align="center">
+
+<sub>MIT © Dan Shaw (<a href="https://x.com/dshaw">@dshaw</a>) · Social preview card in <a href="assets/social-preview.png">assets/social-preview.png</a></sub>
+
+</div>
