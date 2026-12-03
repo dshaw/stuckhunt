@@ -1,0 +1,45 @@
+{
+  "name": "stuckhunt",
+  "version": "0.1.0",
+  "description": "Stuck Hunt — An N-up Rex session viewer and Duck Hunt cleanup game inside your terminal",
+  "license": "MIT",
+  "author": "Dan Shaw <@dshaw>",
+  "homepage": "https://github.com/dshaw/stuckhunt",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dshaw/stuckhunt.git"
+  },
+  "keywords": [
+    "rex",
+    "terminal",
+    "tui",
+    "duck-hunt",
+    "sessions",
+    "bun",
+    "pixel-art"
+  ],
+  "type": "module",
+  "bin": {
+    "stuckhunt": "./bin/stuckhunt"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "rex/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "bun": ">=1.0.0"
+  },
+  "scripts": {
+    "start": "bun run src/index.ts",
+    "demo": "bun run src/index.ts --demo",
+    "dry-run": "bun run src/index.ts --dry-run",
+    "build": "bun build src/index.ts --compile --outfile dist/stuckhunt",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  }
+}
