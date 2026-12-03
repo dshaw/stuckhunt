@@ -23,9 +23,16 @@ local function detect_default_bin()
   local info = debug and debug.getinfo and debug.getinfo(1, "S")
   local src = info and info.source
   if src and src:sub(1, 1) == "@" then
-    local repo_dir = src:sub(2):match("^(.*)/rex/stuckhunt%.lua$")
+    local path = src:sub(2)
+    -- Git checkout: <repo>/rex/stuckhunt.lua -> <repo>/bin/stuckhunt
+    local repo_dir = path:match("^(.*)/rex/stuckhunt%.lua$")
     if repo_dir then
       return repo_dir .. "/bin/stuckhunt"
+    end
+    -- Homebrew pkgshare: <prefix>/share/stuckhunt/stuckhunt.lua -> <prefix>/bin/stuckhunt
+    local brew_prefix = path:match("^(.*)/share/stuckhunt/stuckhunt%.lua$")
+    if brew_prefix then
+      return brew_prefix .. "/bin/stuckhunt"
     end
   end
   return "stuckhunt"

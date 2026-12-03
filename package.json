@@ -1,6 +1,6 @@
 {
   "name": "stuckhunt",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Stuck Hunt — An N-up Rex session viewer and Duck Hunt cleanup game inside your terminal",
   "license": "MIT",
   "author": "Dan Shaw <@dshaw>",

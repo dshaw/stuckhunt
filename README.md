@@ -26,41 +26,43 @@ An N-up [Rex](https://www.superlogical.com/rex) session viewer & Duck Hunt clean
 
 ## Install & Quick Start
 
+### Homebrew (macOS — recommended, no Bun required)
+
+```bash
+brew install dshaw/tap/stuckhunt
+
+# Safe dry-run against your real Rex sessions
+stuckhunt --dry-run
+
+# Live fire against your real Rex sessions
+stuckhunt
+
+# Try it with synthetic sessions (never touches Rex)
+stuckhunt --demo
+```
+
+### From Source (requires [Bun](https://bun.sh))
+
 ```bash
 git clone https://github.com/dshaw/stuckhunt.git
 cd stuckhunt
 
-# Try it with synthetic sessions (never touches Rex)
-bun run demo
-
-# Safe dry-run against your real Rex sessions
-./bin/stuckhunt --dry-run
-
-# Live fire against your real Rex sessions
-./bin/stuckhunt
-```
-
-Install `stuckhunt` globally on your `PATH`:
-
-```bash
-bun link
-# Now run from anywhere:
-stuckhunt --dry-run
-```
-
-Or compile a standalone single-file binary (no Bun needed at runtime):
-
-```bash
-bun run build
-./dist/stuckhunt
+bun run demo                 # synthetic demo sessions
+./bin/stuckhunt --dry-run    # safe dry-run against real Rex sessions
+./bin/stuckhunt              # live fire
+bun link                     # optional: install `stuckhunt` onto PATH
 ```
 
 ## Launch Inside Rex (Floating Overlay)
 
-Add to `~/.config/rex/init.lua` (adjust the path to where you cloned `stuckhunt`):
+Add to `~/.config/rex/init.lua`:
 
 ```lua
-dofile(os.getenv("HOME") .. "/path/to/stuckhunt/rex/stuckhunt.lua").register()
+-- If installed via Homebrew (Apple Silicon: /opt/homebrew, Intel: /usr/local)
+dofile("/opt/homebrew/share/stuckhunt/stuckhunt.lua").register()
+
+-- Or if running from a local git clone:
+-- dofile(os.getenv("HOME") .. "/path/to/stuckhunt/rex/stuckhunt.lua").register()
 ```
 
 Then validate and reload Rex:
