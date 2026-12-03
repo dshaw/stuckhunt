@@ -133,6 +133,6 @@ dofile("/opt/homebrew/opt/stuckhunt/share/stuckhunt/stuckhunt.lua").register {
 
 <div align="center">
 
-<sub>MIT © Dan Shaw (<a href="https://x.com/dshaw">@dshaw</a>) · Social preview card in <a href="assets/social-preview.png">assets/social-preview.png</a></sub>
+<sub>MIT © Dan Shaw (<a href="https://x.com/dshaw">@dshaw</a>)</sub>
 
 </div>
